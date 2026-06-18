@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>💘 Uma pergunta importante...</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #fff8f0;
+  overflow: hidden;
+}
+
+/* TELA 1 - pergunta */
+#tela1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+.emoji-top { font-size: 64px; margin-bottom: 16px; animation: bounce 1.6s infinite; display: block; }
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+h1 { font-size: 22px; font-weight: 800; color: #7a1a3a; margin-bottom: 8px; line-height: 1.4; }
+.sub { font-size: 15px; color: #c2547a; margin-bottom: 36px; line-height: 1.5; }
+
+.contador {
+  font-size: 13px;
+  color: #e8427a;
+  margin-bottom: 24px;
+  min-height: 20px;
+  font-weight: 600;
+}
+
+#btnBia {
+  display: block;
+  width: 250px;
+  padding: 18px 0;
+  font-size: 18px;
+  font-weight: 800;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #e8427a, #ff6b9d);
+  color: #fff;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin: 0 auto 16px;
+  box-shadow: 0 6px 20px rgba(232,66,122,0.4);
+  transition: transform 0.1s;
+}
+#btnBia:active { transform: scale(0.95); }
+
+#btnAmanda {
+  width: 250px;
+  padding: 18px 0;
+  font-size: 18px;
+  font-weight: 800;
+  border-radius: 999px;
+  border: 2px solid #ddd;
+  background: #f0f0f0;
+  color: #555;
+  cursor: pointer;
+  -webkit-appearance: none;
+  position: fixed;
+  z-index: 999;
+  text-align: center;
+  transition: left 0.15s ease, top 0.15s ease;
+}
+
+/* TELA 2 - resultado Bia */
+#tela2 {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(160deg, #fff0f5, #ffe4f0);
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+.confete { font-size: 52px; margin-bottom: 16px; animation: spin 1s ease-in-out; display: block; }
+@keyframes spin { 0% { transform: rotate(-20deg) scale(0.5); } 100% { transform: rotate(0deg) scale(1); } }
+
+#tela2 h1 { font-size: 24px; font-weight: 800; color: #7a1a3a; margin-bottom: 12px; line-height: 1.4; }
+#tela2 p { font-size: 16px; color: #c2547a; line-height: 1.7; max-width: 300px; }
+.coracao-final { font-size: 40px; margin-top: 20px; display: block; animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+
+/* TELA 3 - zoeira Amanda */
+#tela3 {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: #fff8f0;
+  animation: fadeIn 0.5s ease;
+}
+#tela3 .emoji-zo { font-size: 64px; margin-bottom: 16px; display: block; animation: shake 0.5s infinite; }
+@keyframes shake {
+  0%,100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+#tela3 h1 { font-size: 22px; font-weight: 800; color: #7a1a3a; margin-bottom: 12px; line-height: 1.4; }
+#tela3 p { font-size: 15px; color: #c2547a; line-height: 1.7; max-width: 300px; margin-bottom: 24px; }
+#btnVoltar {
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: none;
+  background: #e8427a;
+  color: #fff;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+</style>
+</head>
+<body>
+
+<!-- TELA 1 -->
+<div id="tela1">
+  <span class="emoji-top">🤔💭</span>
+  <h1>Linda, preciso saber de uma coisa...</h1>
+  <p class="sub">Responde com cuidado hein<br>essa pergunta é séria 😤</p>
+
+  <div class="contador" id="contador"></div>
+
+  <button id="btnBia" onclick="escolheuBia()">💖 Team Bia</button>
+</div>
+
+<button id="btnAmanda" onclick="clicarAmanda()">🙅 Team Amanda</button>
+
+<!-- TELA 2 - Escolheu Bia -->
+<div id="tela2">
+  <span class="confete">🎉</span>
+  <h1>O amor venceu ou melhor O TOXICO NÉ AMANDAAA KKKKKK!! 😌🥰</h1>
+  <p>Tem jeito não você vai ser minha!! <br> LINDA, BUNDUDA, GOSTOSA, CHEIROSA, MARAVILHOSA, DOIDA MINHA, MACARRONADA COM COCA COLA GELADA DA MINHA VIDA !🥰<br> Abraços Bia, sou seu fã já ! Pra voce tambem Amanda, só pq sou educado  😂 </p>
+  <span class="coracao-final">💕</span>
+</div>
+
+<!-- TELA 3 - Tentou Amanda demais -->
+<div id="tela3">
+  <span class="emoji-zo">😂</span>
+  <h1> JÁ DEU NÉ??? 😂</h1>
+  <p> É .. <strong id="numTentativas"></strong> vezes e nada .. Eu não fiz nada, o universo que não quis que você escolhesse o team Amanda.. Ele fez a melhor escolha pra ti 🌝<br><br>Seja bem-vinda ao Team Bia! 💖</p>
+  <button id="btnVoltar" onclick="escolheuBia()">💖 Aceitar meu destino</button>
+</div>
+
+<script>
+var amanda   = document.getElementById('btnAmanda');
+var tela1    = document.getElementById('tela1');
+var tela2    = document.getElementById('tela2');
+var tela3    = document.getElementById('tela3');
+var contador = document.getElementById('contador');
+var numEl    = document.getElementById('numTentativas');
+
+var tentativas = 0;
+var MAX = 3;
+var msgs = [
+  '😏 Não adianta..' ,
+  '🤣 AMANDA HATEEEEEEEEEEER ',
+  '😂 Bia é nos tmj <3 ..',
+  '🙈 ',
+  '😭 ',
+  '💀 ',
+  '😂 '
+];
+
+// Posiciona Amanda abaixo do Bia
+function posInit() {
+  var bia = document.getElementById('btnBia');
+  var r = bia.getBoundingClientRect();
+  amanda.style.left = r.left + 'px';
+  amanda.style.top  = (r.top + r.height + 16) + 'px';
+}
+setTimeout(posInit, 300);
+
+function clicarAmanda() {
+  tentativas++;
+
+  if (tentativas >= MAX) {
+    amanda.style.display = 'none';
+    tela1.style.display = 'none';
+    numEl.textContent = tentativas;
+    tela3.style.display = 'flex';
+    return;
+  }
+
+  // Atualiza mensagem de zoeira
+  contador.textContent = msgs[tentativas - 1] || '😂';
+
+  // Foge
+  var bw = amanda.offsetWidth || 250;
+  var bh = amanda.offsetHeight || 58;
+  var vw = window.innerWidth;
+  var vh = window.innerHeight;
+  var x, y, tentou = 0;
+  do {
+    x = Math.floor(Math.random() * (vw - bw - 20)) + 10;
+    y = Math.floor(Math.random() * (vh - bh - 20)) + 10;
+    tentou++;
+  } while (tentou < 10 && (x < 10 || y < 10));
+
+  amanda.style.left = x + 'px';
+  amanda.style.top  = y + 'px';
+}
+
+function escolheuBia() {
+  amanda.style.display = 'none';
+  tela1.style.display  = 'none';
+  tela3.style.display  = 'none';
+  tela2.style.display  = 'flex';
+}
+</script>
+
+</body>
+</html>
